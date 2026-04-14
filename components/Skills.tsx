@@ -78,25 +78,25 @@ const colorMap: Record<string, { bg: string; border: string; icon: string; text:
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 bg-slate-950">
+    <section id="skills" className="py-16 sm:py-24 bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
             Tech Stack & Skills
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto mb-6"></div>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+          <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto mb-4 sm:mb-6"></div>
+          <p className="text-base sm:text-xl text-gray-400 max-w-2xl sm:max-w-3xl mx-auto">
             Building production-grade autonomous AI systems with cutting-edge technologies
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {skills.map((skill, index) => {
             const Icon = skill.icon;
             const colors = colorMap[skill.color];
@@ -108,19 +108,19 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`bg-gradient-to-br ${colors.bg} backdrop-blur-sm border ${colors.border} rounded-2xl p-6 transition-all duration-300 hover:scale-105`}
+                className={`bg-gradient-to-br ${colors.bg} backdrop-blur-sm border ${colors.border} rounded-xl sm:rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:scale-[1.02]`}
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <Icon className={`w-8 h-8 ${colors.icon}`} />
-                  <h3 className={`text-lg font-bold ${colors.text}`}>
+                <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                  <Icon className={`w-6 h-6 sm:w-8 sm:h-8 ${colors.icon}`} />
+                  <h3 className={`text-base sm:text-lg font-bold ${colors.text}`}>
                     {skill.category}
                   </h3>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {skill.items.map((item) => (
                     <span
                       key={item}
-                      className="px-3 py-1 bg-white/5 backdrop-blur-sm rounded-full text-sm text-gray-300 border border-white/10"
+                      className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white/5 backdrop-blur-sm rounded-full text-xs sm:text-sm text-gray-300 border border-white/10"
                     >
                       {item}
                     </span>

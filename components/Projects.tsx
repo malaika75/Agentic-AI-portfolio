@@ -207,25 +207,25 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-24 bg-slate-950">
+    <section id="projects" className="py-16 sm:py-24 bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
             Featured Projects
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto mb-6"></div>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+          <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto mb-4 sm:mb-6"></div>
+          <p className="text-base sm:text-xl text-gray-400 max-w-2xl sm:max-w-3xl mx-auto">
             Production-grade autonomous AI systems solving real-world problems
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
           {projects.map((project, index) => {
             const isExpanded = expandedProjects.has(project.id);
 
@@ -266,20 +266,20 @@ export default function Projects() {
               )}
 
               {/* Project Content */}
-              <div className="p-6">
+              <div className="p-4 sm:p-6">
                 {/* Header */}
-                <div className="flex items-start gap-3 mb-4">
-                  <span className="text-4xl">{project.icon}</span>
+                <div className="flex items-start gap-2 sm:gap-3 mb-3 sm:mb-4">
+                  <span className="text-2xl sm:text-4xl">{project.icon}</span>
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-white mb-1 leading-tight line-clamp-2">
+                    <h3 className="text-lg sm:text-xl font-bold text-white mb-1 leading-tight line-clamp-2">
                       {project.title}
                     </h3>
-                    <p className="text-purple-400 text-sm font-semibold line-clamp-2">{project.tagline}</p>
+                    <p className="text-purple-400 text-xs sm:text-sm font-semibold line-clamp-2">{project.tagline}</p>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-gray-300 text-sm mb-4 leading-relaxed line-clamp-2">
+                <p className="text-gray-300 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed line-clamp-2 sm:line-clamp-3">
                   {project.description}
                 </p>
 
@@ -370,9 +370,9 @@ export default function Projects() {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold rounded-lg border border-white/20 hover:border-purple-500/50 transition-all duration-300"
+                      className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 bg-white/5 hover:bg-white/10 text-white text-xs sm:text-sm font-semibold rounded-lg border border-white/20 hover:border-purple-500/50 transition-all duration-300"
                     >
-                      <GitHubIcon className="w-4 h-4" />
+                      <GitHubIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       Code
                     </a>
                   )}
@@ -381,9 +381,9 @@ export default function Projects() {
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`flex items-center gap-2 px-4 py-2 bg-gradient-to-r ${project.gradient} text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-300`}
+                      className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r ${project.gradient} text-white text-xs sm:text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-300`}
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       Live Demo
                     </a>
                   )}
@@ -394,7 +394,7 @@ export default function Projects() {
                   (project.features && project.features.length > 0)) && (
                   <button
                     onClick={() => toggleProject(project.id)}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white text-sm font-semibold rounded-lg border border-white/10 hover:border-purple-500/30 transition-all duration-300"
+                    className="w-full flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white text-xs sm:text-sm font-semibold rounded-lg border border-white/10 hover:border-purple-500/30 transition-all duration-300"
                   >
                     {isExpanded ? (
                       <>
